@@ -1,0 +1,1259 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Architecture Adapter Creation Guide" href="adapter_development/adapter-creation-guide.html" /><link rel="prev" title="Citation" href="citation.html" />
+
+    <link rel="shortcut icon" href="../_static/favicon.ico"/><!-- Generated with Sphinx 7.4.7 and Furo 2023.09.10 -->
+        <title>Contributing - TransformerLens Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=135e06be" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=36a5483c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=b3055e52" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f8f8f8;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-half" viewBox="0 0 24 24">
+    <title>Auto light/dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-shadow">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M13 12h5" />
+      <path d="M13 15h4" />
+      <path d="M13 18h1" />
+      <path d="M13 9h4" />
+      <path d="M13 6h1" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc">
+<label class="overlay sidebar-overlay" for="__navigation">
+  <div class="visually-hidden">Hide navigation sidebar</div>
+</label>
+<label class="overlay toc-overlay" for="__toc">
+  <div class="visually-hidden">Hide table of contents sidebar</div>
+</label>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <div class="visually-hidden">Toggle site navigation sidebar</div>
+        <i class="icon"><svg><use href="#svg-menu"></use></svg></i>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">TransformerLens Documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle">
+          <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+          <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <div class="visually-hidden">Toggle table of contents sidebar</div>
+        <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="../_static/transformer_lens_logo.png" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">TransformerLens Documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started_mech_interp.html">Getting Started in Mechanistic Interpretability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gallery.html">Gallery</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">News</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="news/release-4.0.html">TransformerLens 4.0</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="news/past_releases.html">Past Major Releases</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle navigation of Past Major Releases</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="news/release-3.0.html">TransformerLens 3.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="news/release-2.0.html">TransformerLens 2.0</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../generated/code/modules.html">transformer_lens</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle navigation of transformer_lens</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../generated/code/transformer_lens.html">transformer_lens package</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><div class="visually-hidden">Toggle navigation of transformer_lens package</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/code/transformer_lens.benchmarks.html">transformer_lens.benchmarks package</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><div class="visually-hidden">Toggle navigation of transformer_lens.benchmarks package</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.benchmarks.activation_cache.html">transformer_lens.benchmarks.activation_cache module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.benchmarks.audio.html">transformer_lens.benchmarks.audio module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.benchmarks.backward_gradients.html">transformer_lens.benchmarks.backward_gradients module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.benchmarks.component_benchmark.html">transformer_lens.benchmarks.component_benchmark module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.benchmarks.component_outputs.html">transformer_lens.benchmarks.component_outputs module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.benchmarks.encoder_common.html">transformer_lens.benchmarks.encoder_common module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.benchmarks.forward_pass.html">transformer_lens.benchmarks.forward_pass module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.benchmarks.generation.html">transformer_lens.benchmarks.generation module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.benchmarks.hook_registration.html">transformer_lens.benchmarks.hook_registration module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.benchmarks.main_benchmark.html">transformer_lens.benchmarks.main_benchmark module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.benchmarks.multimodal.html">transformer_lens.benchmarks.multimodal module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.benchmarks.text_quality.html">transformer_lens.benchmarks.text_quality module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.benchmarks.text_quality_profiles.html">transformer_lens.benchmarks.text_quality_profiles module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.benchmarks.utils.html">transformer_lens.benchmarks.utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.benchmarks.vision.html">transformer_lens.benchmarks.vision module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.benchmarks.weight_processing.html">transformer_lens.benchmarks.weight_processing module</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/code/transformer_lens.cache.html">transformer_lens.cache package</a><input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><div class="visually-hidden">Toggle navigation of transformer_lens.cache package</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.cache.key_value_cache.html">transformer_lens.cache.key_value_cache module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.cache.key_value_cache_entry.html">transformer_lens.cache.key_value_cache_entry module</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/code/transformer_lens.config.html">transformer_lens.config package</a><input class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><div class="visually-hidden">Toggle navigation of transformer_lens.config package</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.config.transformer_bridge_config.html">transformer_lens.config.transformer_bridge_config module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.config.transformer_lens_config.html">transformer_lens.config.transformer_lens_config module</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/code/transformer_lens.conversion_utils.html">transformer_lens.conversion_utils package</a><input class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><div class="visually-hidden">Toggle navigation of transformer_lens.conversion_utils package</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/code/transformer_lens.conversion_utils.conversion_steps.html">transformer_lens.conversion_utils.conversion_steps package</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><div class="visually-hidden">Toggle navigation of transformer_lens.conversion_utils.conversion_steps package</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.conversion_utils.conversion_steps.arithmetic_tensor_conversion.html">transformer_lens.conversion_utils.conversion_steps.arithmetic_tensor_conversion module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.conversion_utils.conversion_steps.attention_auto_conversion.html">transformer_lens.conversion_utils.conversion_steps.attention_auto_conversion module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.conversion_utils.conversion_steps.base_tensor_conversion.html">transformer_lens.conversion_utils.conversion_steps.base_tensor_conversion module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.conversion_utils.conversion_steps.callable_tensor_conversion.html">transformer_lens.conversion_utils.conversion_steps.callable_tensor_conversion module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.conversion_utils.conversion_steps.chain_tensor_conversion.html">transformer_lens.conversion_utils.conversion_steps.chain_tensor_conversion module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.conversion_utils.conversion_steps.rearrange_tensor_conversion.html">transformer_lens.conversion_utils.conversion_steps.rearrange_tensor_conversion module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.conversion_utils.conversion_steps.repeat_tensor_conversion.html">transformer_lens.conversion_utils.conversion_steps.repeat_tensor_conversion module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.conversion_utils.conversion_steps.split_tensor_conversion.html">transformer_lens.conversion_utils.conversion_steps.split_tensor_conversion module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.conversion_utils.conversion_steps.tensor_conversion_set.html">transformer_lens.conversion_utils.conversion_steps.tensor_conversion_set module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.conversion_utils.conversion_steps.ternary_tensor_conversion.html">transformer_lens.conversion_utils.conversion_steps.ternary_tensor_conversion module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.conversion_utils.conversion_steps.transpose_tensor_conversion.html">transformer_lens.conversion_utils.conversion_steps.transpose_tensor_conversion module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.conversion_utils.conversion_steps.zeros_like_conversion.html">transformer_lens.conversion_utils.conversion_steps.zeros_like_conversion module</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/code/transformer_lens.conversion_utils.helpers.html">transformer_lens.conversion_utils.helpers package</a><input class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><div class="visually-hidden">Toggle navigation of transformer_lens.conversion_utils.helpers package</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.conversion_utils.helpers.find_property.html">transformer_lens.conversion_utils.helpers.find_property module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.conversion_utils.helpers.merge_quantiziation_fields.html">transformer_lens.conversion_utils.helpers.merge_quantiziation_fields module</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.conversion_utils.hook_conversion_utils.html">transformer_lens.conversion_utils.hook_conversion_utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.conversion_utils.param_processing_conversion.html">transformer_lens.conversion_utils.param_processing_conversion module</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/code/transformer_lens.factories.html">transformer_lens.factories package</a><input class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><div class="visually-hidden">Toggle navigation of transformer_lens.factories package</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.factories.activation_function_factory.html">transformer_lens.factories.activation_function_factory module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.factories.architecture_adapter_factory.html">transformer_lens.factories.architecture_adapter_factory module</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/code/transformer_lens.lit.html">transformer_lens.lit package</a><input class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><div class="visually-hidden">Toggle navigation of transformer_lens.lit package</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.lit.constants.html">transformer_lens.lit.constants module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.lit.dataset.html">transformer_lens.lit.dataset module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.lit.model.html">transformer_lens.lit.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.lit.utils.html">transformer_lens.lit.utils module</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.html">transformer_lens.model_bridge package</a><input class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><div class="visually-hidden">Toggle navigation of transformer_lens.model_bridge package</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.html">transformer_lens.model_bridge.generalized_components package</a><input class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><div class="visually-hidden">Toggle navigation of transformer_lens.model_bridge.generalized_components package</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.alibi_joint_qkv_attention.html">transformer_lens.model_bridge.generalized_components.alibi_joint_qkv_attention module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.alibi_utils.html">transformer_lens.model_bridge.generalized_components.alibi_utils module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.altup_block.html">transformer_lens.model_bridge.generalized_components.altup_block module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.attention.html">transformer_lens.model_bridge.generalized_components.attention module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.audio_feature_extractor.html">transformer_lens.model_bridge.generalized_components.audio_feature_extractor module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.base.html">transformer_lens.model_bridge.generalized_components.base module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.block.html">transformer_lens.model_bridge.generalized_components.block module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.bloom_attention.html">transformer_lens.model_bridge.generalized_components.bloom_attention module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.bloom_block.html">transformer_lens.model_bridge.generalized_components.bloom_block module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.bloom_mlp.html">transformer_lens.model_bridge.generalized_components.bloom_mlp module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.clip_vision_encoder.html">transformer_lens.model_bridge.generalized_components.clip_vision_encoder module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.codegen_attention.html">transformer_lens.model_bridge.generalized_components.codegen_attention module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.conv1d.html">transformer_lens.model_bridge.generalized_components.conv1d module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.conv_pos_embed.html">transformer_lens.model_bridge.generalized_components.conv_pos_embed module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.depthwise_conv1d.html">transformer_lens.model_bridge.generalized_components.depthwise_conv1d module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.embedding.html">transformer_lens.model_bridge.generalized_components.embedding module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.gated_delta_net.html">transformer_lens.model_bridge.generalized_components.gated_delta_net module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.gated_mlp.html">transformer_lens.model_bridge.generalized_components.gated_mlp module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.gated_rms_norm.html">transformer_lens.model_bridge.generalized_components.gated_rms_norm module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.glm_moe_dsa_attention.html">transformer_lens.model_bridge.generalized_components.glm_moe_dsa_attention module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.joint_gate_up_mlp.html">transformer_lens.model_bridge.generalized_components.joint_gate_up_mlp module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.joint_qkv_attention.html">transformer_lens.model_bridge.generalized_components.joint_qkv_attention module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.joint_qkv_position_embeddings_attention.html">transformer_lens.model_bridge.generalized_components.joint_qkv_position_embeddings_attention module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.lfm2_gated_short_conv.html">transformer_lens.model_bridge.generalized_components.lfm2_gated_short_conv module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.linear.html">transformer_lens.model_bridge.generalized_components.linear module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.mla_attention.html">transformer_lens.model_bridge.generalized_components.mla_attention module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.mlp.html">transformer_lens.model_bridge.generalized_components.mlp module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.moe.html">transformer_lens.model_bridge.generalized_components.moe module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.mpt_alibi_attention.html">transformer_lens.model_bridge.generalized_components.mpt_alibi_attention module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.normalization.html">transformer_lens.model_bridge.generalized_components.normalization module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.opaque_block.html">transformer_lens.model_bridge.generalized_components.opaque_block module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.pooler.html">transformer_lens.model_bridge.generalized_components.pooler module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.pos_embed.html">transformer_lens.model_bridge.generalized_components.pos_embed module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.position_embedding_hooks_mixin.html">transformer_lens.model_bridge.generalized_components.position_embedding_hooks_mixin module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.position_embeddings_attention.html">transformer_lens.model_bridge.generalized_components.position_embeddings_attention module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.qwen3_5_vision_encoder.html">transformer_lens.model_bridge.generalized_components.qwen3_5_vision_encoder module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.rms_normalization.html">transformer_lens.model_bridge.generalized_components.rms_normalization module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.rotary_embedding.html">transformer_lens.model_bridge.generalized_components.rotary_embedding module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.siglip_vision_encoder.html">transformer_lens.model_bridge.generalized_components.siglip_vision_encoder module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.ssm2_mixer.html">transformer_lens.model_bridge.generalized_components.ssm2_mixer module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.ssm_block.html">transformer_lens.model_bridge.generalized_components.ssm_block module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.ssm_mixer.html">transformer_lens.model_bridge.generalized_components.ssm_mixer module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.ssm_protocol.html">transformer_lens.model_bridge.generalized_components.ssm_protocol module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.symbolic.html">transformer_lens.model_bridge.generalized_components.symbolic module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.t5_block.html">transformer_lens.model_bridge.generalized_components.t5_block module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.t5gemma2_decoder_block.html">transformer_lens.model_bridge.generalized_components.t5gemma2_decoder_block module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.t5gemma2_merged_attention.html">transformer_lens.model_bridge.generalized_components.t5gemma2_merged_attention module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.t5gemma_decoder_block.html">transformer_lens.model_bridge.generalized_components.t5gemma_decoder_block module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.unembedding.html">transformer_lens.model_bridge.generalized_components.unembedding module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.vision_classifier_head.html">transformer_lens.model_bridge.generalized_components.vision_classifier_head module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.vision_embeddings.html">transformer_lens.model_bridge.generalized_components.vision_embeddings module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.vision_encoder.html">transformer_lens.model_bridge.generalized_components.vision_encoder module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.generalized_components.vision_projection.html">transformer_lens.model_bridge.generalized_components.vision_projection module</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.html">transformer_lens.model_bridge.sources package</a><input class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><div class="visually-hidden">Toggle navigation of transformer_lens.model_bridge.sources package</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l5 has-children"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.inspect.html">transformer_lens.model_bridge.sources.inspect package</a><input class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><div class="visually-hidden">Toggle navigation of transformer_lens.model_bridge.sources.inspect package</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.inspect.conftest.html">transformer_lens.model_bridge.sources.inspect.conftest module</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.inspect.driver.html">transformer_lens.model_bridge.sources.inspect.driver module</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.inspect.eval.html">transformer_lens.model_bridge.sources.inspect.eval module</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.inspect.hooks.html">transformer_lens.model_bridge.sources.inspect.hooks module</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.inspect.intervention.html">transformer_lens.model_bridge.sources.inspect.intervention module</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.inspect.masks.html">transformer_lens.model_bridge.sources.inspect.masks module</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.inspect.profiles.html">transformer_lens.model_bridge.sources.inspect.profiles module</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.inspect.source.html">transformer_lens.model_bridge.sources.inspect.source module</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.inspect.transformers_provider.html">transformer_lens.model_bridge.sources.inspect.transformers_provider module</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.inspect.vllm_provider.html">transformer_lens.model_bridge.sources.inspect.vllm_provider module</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.inspect.wire.html">transformer_lens.model_bridge.sources.inspect.wire module</a></li>
+</ul>
+</li>
+<li class="toctree-l5 has-children"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.native.html">transformer_lens.model_bridge.sources.native package</a><input class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><div class="visually-hidden">Toggle navigation of transformer_lens.model_bridge.sources.native package</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.native.init.html">transformer_lens.model_bridge.sources.native.init module</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.native.model.html">transformer_lens.model_bridge.sources.native.model module</a></li>
+</ul>
+</li>
+<li class="toctree-l5 has-children"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.transformers.html">transformer_lens.model_bridge.sources.transformers package</a><input class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><div class="visually-hidden">Toggle navigation of transformer_lens.model_bridge.sources.transformers package</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.transformers.helpers.html">transformer_lens.model_bridge.sources.transformers.helpers module</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.transformers.source.html">transformer_lens.model_bridge.sources.transformers.source module</a></li>
+</ul>
+</li>
+<li class="toctree-l5 has-children"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.vllm.html">transformer_lens.model_bridge.sources.vllm package</a><input class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><div class="visually-hidden">Toggle navigation of transformer_lens.model_bridge.sources.vllm package</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l6 has-children"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.vllm.overlays.html">transformer_lens.model_bridge.sources.vllm.overlays package</a><input class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><div class="visually-hidden">Toggle navigation of transformer_lens.model_bridge.sources.vllm.overlays package</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l7"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.vllm.overlays.base.html">transformer_lens.model_bridge.sources.vllm.overlays.base module</a></li>
+<li class="toctree-l7"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.vllm.overlays.decoder_only.html">transformer_lens.model_bridge.sources.vllm.overlays.decoder_only module</a></li>
+</ul>
+</li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.vllm.driver.html">transformer_lens.model_bridge.sources.vllm.driver module</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.vllm.internals.html">transformer_lens.model_bridge.sources.vllm.internals module</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.vllm.intervention_specs.html">transformer_lens.model_bridge.sources.vllm.intervention_specs module</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.vllm.plugin.html">transformer_lens.model_bridge.sources.vllm.plugin module</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.vllm.source.html">transformer_lens.model_bridge.sources.vllm.source module</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.vllm.worker_extension.html">transformer_lens.model_bridge.sources.vllm.worker_extension module</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.tl_legacy.html">transformer_lens.model_bridge.sources.tl_legacy module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.sources.transformers_driver.html">transformer_lens.model_bridge.sources.transformers_driver module</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.html">transformer_lens.model_bridge.supported_architectures package</a><input class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><div class="visually-hidden">Toggle navigation of transformer_lens.model_bridge.supported_architectures package</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.afmoe.html">transformer_lens.model_bridge.supported_architectures.afmoe module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.apertus.html">transformer_lens.model_bridge.supported_architectures.apertus module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.arcee.html">transformer_lens.model_bridge.supported_architectures.arcee module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.ast.html">transformer_lens.model_bridge.supported_architectures.ast module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.audio_flamingo3.html">transformer_lens.model_bridge.supported_architectures.audio_flamingo3 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.baichuan.html">transformer_lens.model_bridge.supported_architectures.baichuan module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.bamba.html">transformer_lens.model_bridge.supported_architectures.bamba module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.bart.html">transformer_lens.model_bridge.supported_architectures.bart module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.bd3lm.html">transformer_lens.model_bridge.supported_architectures.bd3lm module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.bert.html">transformer_lens.model_bridge.supported_architectures.bert module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.bitnet.html">transformer_lens.model_bridge.supported_architectures.bitnet module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.blenderbot.html">transformer_lens.model_bridge.supported_architectures.blenderbot module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.bloom.html">transformer_lens.model_bridge.supported_architectures.bloom module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.codegen.html">transformer_lens.model_bridge.supported_architectures.codegen module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.cohere.html">transformer_lens.model_bridge.supported_architectures.cohere module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.deepseek_v2.html">transformer_lens.model_bridge.supported_architectures.deepseek_v2 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.deepseek_v3.html">transformer_lens.model_bridge.supported_architectures.deepseek_v3 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.deepseek_v4.html">transformer_lens.model_bridge.supported_architectures.deepseek_v4 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.dream.html">transformer_lens.model_bridge.supported_architectures.dream module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.emu3.html">transformer_lens.model_bridge.supported_architectures.emu3 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.ernie4_5.html">transformer_lens.model_bridge.supported_architectures.ernie4_5 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.ernie4_5_moe.html">transformer_lens.model_bridge.supported_architectures.ernie4_5_moe module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.exaone.html">transformer_lens.model_bridge.supported_architectures.exaone module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.exaone4.html">transformer_lens.model_bridge.supported_architectures.exaone4 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.falcon.html">transformer_lens.model_bridge.supported_architectures.falcon module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.falcon_h1.html">transformer_lens.model_bridge.supported_architectures.falcon_h1 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.falcon_mamba.html">transformer_lens.model_bridge.supported_architectures.falcon_mamba module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.flex_olmo.html">transformer_lens.model_bridge.supported_architectures.flex_olmo module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.florence2.html">transformer_lens.model_bridge.supported_architectures.florence2 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.gemma1.html">transformer_lens.model_bridge.supported_architectures.gemma1 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.gemma2.html">transformer_lens.model_bridge.supported_architectures.gemma2 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.gemma3.html">transformer_lens.model_bridge.supported_architectures.gemma3 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.gemma3_multimodal.html">transformer_lens.model_bridge.supported_architectures.gemma3_multimodal module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.gemma3n.html">transformer_lens.model_bridge.supported_architectures.gemma3n module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.gemma4.html">transformer_lens.model_bridge.supported_architectures.gemma4 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.gemma4_text.html">transformer_lens.model_bridge.supported_architectures.gemma4_text module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.gidd.html">transformer_lens.model_bridge.supported_architectures.gidd module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.glm.html">transformer_lens.model_bridge.supported_architectures.glm module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.glm4.html">transformer_lens.model_bridge.supported_architectures.glm4 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.glm4_moe.html">transformer_lens.model_bridge.supported_architectures.glm4_moe module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.glm4_moe_lite.html">transformer_lens.model_bridge.supported_architectures.glm4_moe_lite module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.glm4v.html">transformer_lens.model_bridge.supported_architectures.glm4v module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.glm_asr.html">transformer_lens.model_bridge.supported_architectures.glm_asr module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.glm_moe_dsa.html">transformer_lens.model_bridge.supported_architectures.glm_moe_dsa module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.gpt2.html">transformer_lens.model_bridge.supported_architectures.gpt2 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.gpt2_lm_head_custom.html">transformer_lens.model_bridge.supported_architectures.gpt2_lm_head_custom module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.gpt_bigcode.html">transformer_lens.model_bridge.supported_architectures.gpt_bigcode module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.gpt_oss.html">transformer_lens.model_bridge.supported_architectures.gpt_oss module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.gptj.html">transformer_lens.model_bridge.supported_architectures.gptj module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.granite.html">transformer_lens.model_bridge.supported_architectures.granite module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.granite_moe.html">transformer_lens.model_bridge.supported_architectures.granite_moe module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.granite_moe_hybrid.html">transformer_lens.model_bridge.supported_architectures.granite_moe_hybrid module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.hrm_text.html">transformer_lens.model_bridge.supported_architectures.hrm_text module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.hubert.html">transformer_lens.model_bridge.supported_architectures.hubert module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.hunyuan_v1_dense.html">transformer_lens.model_bridge.supported_architectures.hunyuan_v1_dense module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.hyenadna.html">transformer_lens.model_bridge.supported_architectures.hyenadna module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.idefics3.html">transformer_lens.model_bridge.supported_architectures.idefics3 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.internlm2.html">transformer_lens.model_bridge.supported_architectures.internlm2 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.jais2.html">transformer_lens.model_bridge.supported_architectures.jais2 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.jamba.html">transformer_lens.model_bridge.supported_architectures.jamba module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.jetmoe.html">transformer_lens.model_bridge.supported_architectures.jetmoe module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.laguna.html">transformer_lens.model_bridge.supported_architectures.laguna module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.led.html">transformer_lens.model_bridge.supported_architectures.led module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.lfm2.html">transformer_lens.model_bridge.supported_architectures.lfm2 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.lfm2_moe.html">transformer_lens.model_bridge.supported_architectures.lfm2_moe module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.llada.html">transformer_lens.model_bridge.supported_architectures.llada module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.llada2_moe.html">transformer_lens.model_bridge.supported_architectures.llada2_moe module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.llama.html">transformer_lens.model_bridge.supported_architectures.llama module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.llama4.html">transformer_lens.model_bridge.supported_architectures.llama4 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.llama4_multimodal.html">transformer_lens.model_bridge.supported_architectures.llama4_multimodal module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.llava.html">transformer_lens.model_bridge.supported_architectures.llava module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.llava_next.html">transformer_lens.model_bridge.supported_architectures.llava_next module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.llava_onevision.html">transformer_lens.model_bridge.supported_architectures.llava_onevision module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.longt5.html">transformer_lens.model_bridge.supported_architectures.longt5 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.m2m100.html">transformer_lens.model_bridge.supported_architectures.m2m100 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.mamba.html">transformer_lens.model_bridge.supported_architectures.mamba module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.mamba2.html">transformer_lens.model_bridge.supported_architectures.mamba2 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.marian.html">transformer_lens.model_bridge.supported_architectures.marian module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.mbart.html">transformer_lens.model_bridge.supported_architectures.mbart module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.mingpt.html">transformer_lens.model_bridge.supported_architectures.mingpt module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.minimax_m2.html">transformer_lens.model_bridge.supported_architectures.minimax_m2 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.ministral3.html">transformer_lens.model_bridge.supported_architectures.ministral3 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.mistral.html">transformer_lens.model_bridge.supported_architectures.mistral module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.mistral3.html">transformer_lens.model_bridge.supported_architectures.mistral3 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.mixtral.html">transformer_lens.model_bridge.supported_architectures.mixtral module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.modernbert_decoder.html">transformer_lens.model_bridge.supported_architectures.modernbert_decoder module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.mpt.html">transformer_lens.model_bridge.supported_architectures.mpt module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.muse_glimmer.html">transformer_lens.model_bridge.supported_architectures.muse_glimmer module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.music_flamingo.html">transformer_lens.model_bridge.supported_architectures.music_flamingo module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.nanochat.html">transformer_lens.model_bridge.supported_architectures.nanochat module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.nanogpt.html">transformer_lens.model_bridge.supported_architectures.nanogpt module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.native.html">transformer_lens.model_bridge.supported_architectures.native module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.neel_solu_old.html">transformer_lens.model_bridge.supported_architectures.neel_solu_old module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.nemotron.html">transformer_lens.model_bridge.supported_architectures.nemotron module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.nemotron_h.html">transformer_lens.model_bridge.supported_architectures.nemotron_h module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.neo.html">transformer_lens.model_bridge.supported_architectures.neo module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.neox.html">transformer_lens.model_bridge.supported_architectures.neox module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.olmo.html">transformer_lens.model_bridge.supported_architectures.olmo module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.olmo2.html">transformer_lens.model_bridge.supported_architectures.olmo2 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.olmo3.html">transformer_lens.model_bridge.supported_architectures.olmo3 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.olmo_hybrid.html">transformer_lens.model_bridge.supported_architectures.olmo_hybrid module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.olmoe.html">transformer_lens.model_bridge.supported_architectures.olmoe module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.openai_gpt.html">transformer_lens.model_bridge.supported_architectures.openai_gpt module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.openelm.html">transformer_lens.model_bridge.supported_architectures.openelm module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.opt.html">transformer_lens.model_bridge.supported_architectures.opt module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.ouro.html">transformer_lens.model_bridge.supported_architectures.ouro module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.pegasus.html">transformer_lens.model_bridge.supported_architectures.pegasus module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.phi.html">transformer_lens.model_bridge.supported_architectures.phi module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.phi3.html">transformer_lens.model_bridge.supported_architectures.phi3 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.phimoe.html">transformer_lens.model_bridge.supported_architectures.phimoe module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.pretrain.html">transformer_lens.model_bridge.supported_architectures.pretrain module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.qwen.html">transformer_lens.model_bridge.supported_architectures.qwen module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.qwen2.html">transformer_lens.model_bridge.supported_architectures.qwen2 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.qwen2_5_vl.html">transformer_lens.model_bridge.supported_architectures.qwen2_5_vl module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.qwen2_audio.html">transformer_lens.model_bridge.supported_architectures.qwen2_audio module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.qwen2_moe.html">transformer_lens.model_bridge.supported_architectures.qwen2_moe module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.qwen3.html">transformer_lens.model_bridge.supported_architectures.qwen3 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.qwen3_5.html">transformer_lens.model_bridge.supported_architectures.qwen3_5 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.qwen3_5_moe.html">transformer_lens.model_bridge.supported_architectures.qwen3_5_moe module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.qwen3_5_multimodal.html">transformer_lens.model_bridge.supported_architectures.qwen3_5_multimodal module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.qwen3_moe.html">transformer_lens.model_bridge.supported_architectures.qwen3_moe module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.qwen3_next.html">transformer_lens.model_bridge.supported_architectures.qwen3_next module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.qwen3_vl.html">transformer_lens.model_bridge.supported_architectures.qwen3_vl module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.qwen3_vl_moe.html">transformer_lens.model_bridge.supported_architectures.qwen3_vl_moe module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.raven.html">transformer_lens.model_bridge.supported_architectures.raven module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.recurrent_gemma.html">transformer_lens.model_bridge.supported_architectures.recurrent_gemma module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.roberta.html">transformer_lens.model_bridge.supported_architectures.roberta module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.rwkv.html">transformer_lens.model_bridge.supported_architectures.rwkv module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.rwkv7.html">transformer_lens.model_bridge.supported_architectures.rwkv7 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.seed_oss.html">transformer_lens.model_bridge.supported_architectures.seed_oss module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.smollm3.html">transformer_lens.model_bridge.supported_architectures.smollm3 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.stablelm.html">transformer_lens.model_bridge.supported_architectures.stablelm module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.starcoder2.html">transformer_lens.model_bridge.supported_architectures.starcoder2 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.switch_transformers.html">transformer_lens.model_bridge.supported_architectures.switch_transformers module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.t5.html">transformer_lens.model_bridge.supported_architectures.t5 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.t5gemma.html">transformer_lens.model_bridge.supported_architectures.t5gemma module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.t5gemma2.html">transformer_lens.model_bridge.supported_architectures.t5gemma2 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.vaultgemma.html">transformer_lens.model_bridge.supported_architectures.vaultgemma module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.vit.html">transformer_lens.model_bridge.supported_architectures.vit module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.wav2vec2.html">transformer_lens.model_bridge.supported_architectures.wav2vec2 module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.whisper.html">transformer_lens.model_bridge.supported_architectures.whisper module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.xglm.html">transformer_lens.model_bridge.supported_architectures.xglm module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.youtu.html">transformer_lens.model_bridge.supported_architectures.youtu module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.supported_architectures.zamba2.html">transformer_lens.model_bridge.supported_architectures.zamba2 module</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.architecture_adapter.html">transformer_lens.model_bridge.architecture_adapter module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.bridge.html">transformer_lens.model_bridge.bridge module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.bridge_core.html">transformer_lens.model_bridge.bridge_core module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.buffer_restore.html">transformer_lens.model_bridge.buffer_restore module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.compat.html">transformer_lens.model_bridge.compat module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.component_setup.html">transformer_lens.model_bridge.component_setup module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.composition_scores.html">transformer_lens.model_bridge.composition_scores module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.driver_protocol.html">transformer_lens.model_bridge.driver_protocol module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.exceptions.html">transformer_lens.model_bridge.exceptions module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.get_params_util.html">transformer_lens.model_bridge.get_params_util module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.remote_bridge.html">transformer_lens.model_bridge.remote_bridge module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.transformer_bridge.html">transformer_lens.model_bridge.transformer_bridge module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.model_bridge.types.html">transformer_lens.model_bridge.types module</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/code/transformer_lens.tools.html">transformer_lens.tools package</a><input class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><div class="visually-hidden">Toggle navigation of transformer_lens.tools package</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/code/transformer_lens.tools.analysis.html">transformer_lens.tools.analysis package</a><input class="toctree-checkbox" id="toctree-checkbox-22" name="toctree-checkbox-22" role="switch" type="checkbox"/><label for="toctree-checkbox-22"><div class="visually-hidden">Toggle navigation of transformer_lens.tools.analysis package</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.tools.analysis.attribution_patching.html">transformer_lens.tools.analysis.attribution_patching module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.tools.analysis.direct_logit_attribution.html">transformer_lens.tools.analysis.direct_logit_attribution module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.tools.analysis.direct_path_patching.html">transformer_lens.tools.analysis.direct_path_patching module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.tools.analysis.interchange.html">transformer_lens.tools.analysis.interchange module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.tools.analysis.jacobian_lens.html">transformer_lens.tools.analysis.jacobian_lens module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.tools.analysis.jacobian_lens_coordinate_patch.html">transformer_lens.tools.analysis.jacobian_lens_coordinate_patch module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.tools.analysis.jacobian_lens_decomposition.html">transformer_lens.tools.analysis.jacobian_lens_decomposition module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.tools.analysis.logit_lens.html">transformer_lens.tools.analysis.logit_lens module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.tools.analysis.projection_kernel.html">transformer_lens.tools.analysis.projection_kernel module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.tools.analysis.sparse_probing.html">transformer_lens.tools.analysis.sparse_probing module</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/code/transformer_lens.tools.model_registry.html">transformer_lens.tools.model_registry package</a><input class="toctree-checkbox" id="toctree-checkbox-23" name="toctree-checkbox-23" role="switch" type="checkbox"/><label for="toctree-checkbox-23"><div class="visually-hidden">Toggle navigation of transformer_lens.tools.model_registry package</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.tools.model_registry.alias_drift.html">transformer_lens.tools.model_registry.alias_drift module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.tools.model_registry.api.html">transformer_lens.tools.model_registry.api module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.tools.model_registry.checkpoints.html">transformer_lens.tools.model_registry.checkpoints module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.tools.model_registry.discover_architectures.html">transformer_lens.tools.model_registry.discover_architectures module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.tools.model_registry.exceptions.html">transformer_lens.tools.model_registry.exceptions module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.tools.model_registry.generate_report.html">transformer_lens.tools.model_registry.generate_report module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.tools.model_registry.hf_scraper.html">transformer_lens.tools.model_registry.hf_scraper module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.tools.model_registry.registry_io.html">transformer_lens.tools.model_registry.registry_io module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.tools.model_registry.relevancy.html">transformer_lens.tools.model_registry.relevancy module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.tools.model_registry.schemas.html">transformer_lens.tools.model_registry.schemas module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.tools.model_registry.validate.html">transformer_lens.tools.model_registry.validate module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.tools.model_registry.verification.html">transformer_lens.tools.model_registry.verification module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/code/transformer_lens.tools.model_registry.verify_models.html">transformer_lens.tools.model_registry.verify_models module</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.tools.training.html">transformer_lens.tools.training module</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/code/transformer_lens.utilities.html">transformer_lens.utilities package</a><input class="toctree-checkbox" id="toctree-checkbox-24" name="toctree-checkbox-24" role="switch" type="checkbox"/><label for="toctree-checkbox-24"><div class="visually-hidden">Toggle navigation of transformer_lens.utilities package</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.activation_functions.html">transformer_lens.utilities.activation_functions module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.addmm.html">transformer_lens.utilities.addmm module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.aliases.html">transformer_lens.utilities.aliases module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.architectures.html">transformer_lens.utilities.architectures module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.attention.html">transformer_lens.utilities.attention module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.attn_implementation.html">transformer_lens.utilities.attn_implementation module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.attribute_utils.html">transformer_lens.utilities.attribute_utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.bridge_components.html">transformer_lens.utilities.bridge_components module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.cache.html">transformer_lens.utilities.cache module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.components_utils.html">transformer_lens.utilities.components_utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.defaults_utils.html">transformer_lens.utilities.defaults_utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.devices.html">transformer_lens.utilities.devices module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.exploratory_utils.html">transformer_lens.utilities.exploratory_utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.gpu_utils.html">transformer_lens.utilities.gpu_utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.heterogeneous_config.html">transformer_lens.utilities.heterogeneous_config module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.hf_utils.html">transformer_lens.utilities.hf_utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.initialization_utils.html">transformer_lens.utilities.initialization_utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.library_utils.html">transformer_lens.utilities.library_utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.lm_utils.html">transformer_lens.utilities.lm_utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.logits_utils.html">transformer_lens.utilities.logits_utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.matrix.html">transformer_lens.utilities.matrix module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.multi_gpu.html">transformer_lens.utilities.multi_gpu module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.parameter_swap.html">transformer_lens.utilities.parameter_swap module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.position_ids.html">transformer_lens.utilities.position_ids module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.quantization.html">transformer_lens.utilities.quantization module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.slice.html">transformer_lens.utilities.slice module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.statistics.html">transformer_lens.utilities.statistics module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.tensors.html">transformer_lens.utilities.tensors module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.tl_checkpoint_conversion.html">transformer_lens.utilities.tl_checkpoint_conversion module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.tokenize_utils.html">transformer_lens.utilities.tokenize_utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.tracr.html">transformer_lens.utilities.tracr module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/code/transformer_lens.utilities.typed_module_list.html">transformer_lens.utilities.typed_module_list module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/code/transformer_lens.HookedRootModule.html">transformer_lens.HookedRootModule module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/code/transformer_lens.evals.html">transformer_lens.evals module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/code/transformer_lens.head_detector.html">transformer_lens.head_detector module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/code/transformer_lens.hook_points.html">transformer_lens.hook_points module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/code/transformer_lens.model_protocol.html">transformer_lens.model_protocol module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/code/transformer_lens.patching.html">transformer_lens.patching module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/code/transformer_lens.supported_models.html">transformer_lens.supported_models module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/code/transformer_lens.weight_processing.html">transformer_lens.weight_processing module</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="model_tables.html">Model Tables</a><input class="toctree-checkbox" id="toctree-checkbox-25" name="toctree-checkbox-25" role="switch" type="checkbox"/><label for="toctree-checkbox-25"><div class="visually-hidden">Toggle navigation of Model Tables</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="hooked_transformer_model_properties.html">HookedTransformer Model Properties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generated/transformer_bridge_models.html">TransformerBridge Models</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="model_structure.html">TransformerBridge Model Structure</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Resources</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="migrating_to_v4.html">Migrating to TransformerLens 4.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migrating_to_v3.html">Migrating to TransformerLens 3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="analysis_tools.html">Choosing an analysis tool</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citation.html">Citation</a></li>
+<li class="toctree-l1 current has-children"><a class="current reference internal" href="#">Contributing</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-26" name="toctree-checkbox-26" role="switch" type="checkbox"/><label for="toctree-checkbox-26"><div class="visually-hidden">Toggle navigation of Contributing</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="adapter_development/adapter-creation-guide.html">Architecture Adapter Creation Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adapter_development/adapter-unit-test-guide.html">Architecture Unit Test Suite Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adapter_development/hf-model-analysis-guide.html">HuggingFace Model Analysis Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adapter_development/hf-scraper.html">HuggingFace Model Scraper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adapter_development/external-adapter-registration.html">External Architecture Adapter Registration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adapter_development/adapter-builder-tool.html">Automated Adapter Builder</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="hook_system.html">The Hook System</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drivers.html">Execution Backends (the Driver System)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compatibility_mode.html">TransformerBridge Compatibility Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ssm_interpretability.html">SSM / Recurrent-Model Interpretability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="projection_kernel.html">Projection Kernel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jacobian_lens_fitting.html">Fitting a Jacobian lens</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generated/demos/Jacobian_Lens_Decomposition_Demo.html">Jacobian Lens: sparse decomposition in J-space</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generated/demos/Jacobian_Lens_Coordinate_Patch_Benchmark_Demo.html">Coordinate-patch causal-swap benchmark</a></li>
+<li class="toctree-l1"><a class="reference internal" href="debugging_numerical_divergence.html">Debugging Numerical Divergence</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sparse_probing.html">Sparse Probing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interchange_interventions.html">Interchange Interventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generated/demos/SVD_Circuits_Demo.html">SVD Circuits Demo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generated/demos/SwiGLU_Gate_Sign_Demo.html">SwiGLU gate-sign regimes: double-negative echoes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generated/demos/Weight_Edit_Audit_Demo.html">Auditing a published weight edit with TransformerBridge</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generated/demos/Backward_Lens_Demo.html">Backward Lens: gradient factors in vocabulary space</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generated/demos/Natural_Language_Autoencoders_Demo.html">Natural Language Autoencoders: explain and reconstruct an activation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generated/demos/Main_Demo.html">Transformer Lens Main Demo Notebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generated/demos/Main_Demo.html#Setup">Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generated/demos/Main_Demo.html#Introduction">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generated/demos/Main_Demo.html#Features">Features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generated/demos/Exploratory_Analysis_Demo.html">Exploratory Analysis Demo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="special_cases.html">Special Cases</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children current-page"><a class="current reference internal" href="#">Contributing</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-27" name="toctree-checkbox-27" role="switch" type="checkbox"/><label for="toctree-checkbox-27"><div class="visually-hidden">Toggle navigation of Contributing</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="adapter_development/adapter-creation-guide.html">Architecture Adapter Creation Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adapter_development/adapter-unit-test-guide.html">Architecture Unit Test Suite Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adapter_development/hf-model-analysis-guide.html">HuggingFace Model Analysis Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adapter_development/hf-scraper.html">HuggingFace Model Scraper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adapter_development/external-adapter-registration.html">External Architecture Adapter Registration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adapter_development/adapter-builder-tool.html">Automated Adapter Builder</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference external" href="https://transformerlensorg.github.io/TransformerLens/_static/coverage/">Code Coverage</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/TransformerLensOrg/TransformerLens">Github</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle">
+              <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+              <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <div class="visually-hidden">Toggle table of contents sidebar</div>
+            <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+          </label>
+        </div>
+        <article role="main">
+          <section id="contributing">
+<h1>Contributing<a class="headerlink" href="#contributing" title="Link to this heading">¶</a></h1>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code class="docutils literal notranslate"><span class="pre">HookedTransformer</span></code> and the other <code class="docutils literal notranslate"><span class="pre">Hooked*</span></code> classes were <strong>removed in TransformerLens 4.0</strong>. Use <a class="reference internal" href="migrating_to_v4.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">TransformerBridge</span></code></span></a> instead — call <code class="docutils literal notranslate"><span class="pre">enable_compatibility_mode()</span></code> after booting for HookedTransformer-equivalent numerics. See the <a class="reference internal" href="migrating_to_v4.html"><span class="std std-doc">4.0 migration guide</span></a>.</p>
+</div>
+<section id="contributing-with-ai-coding-agents">
+<h2>Contributing with AI coding agents<a class="headerlink" href="#contributing-with-ai-coding-agents" title="Link to this heading">¶</a></h2>
+<p>This repo ships first-class guidance for AI coding agents (Claude Code, Cursor, Copilot, Codex, and the like). If you contribute with one, point it at these files — they encode the same conventions documented on this page, in a form an agent reads in-context.</p>
+<p>The primary source of information is <a class="reference external" href="https://github.com/TransformerLensOrg/TransformerLens/blob/main/AGENTS.md"><code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code></a> at the repo root. Vendor-specific entry points all defer to it. Several subdirectories carry their own <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> with narrower rules (<code class="docutils literal notranslate"><span class="pre">tests/</span></code>, <code class="docutils literal notranslate"><span class="pre">transformer_lens/model_bridge/supported_architectures/</span></code>, and <code class="docutils literal notranslate"><span class="pre">transformer_lens/tools/model_registry/</span></code>). An agent working in one of those areas should read the local file as well as the root one.</p>
+<p>Claude Code users also get slash commands in <code class="docutils literal notranslate"><span class="pre">.claude/commands/</span></code> that wrap the common workflows. Most have plain <code class="docutils literal notranslate"><span class="pre">make</span></code>/<code class="docutils literal notranslate"><span class="pre">uv</span></code> equivalent, so non-Claude agents (and humans) can run the same thing by hand, but there are a handful that are Claude-specific at the moment.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Claude shortcut</p></th>
+<th class="head"><p>Manual equivalent</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/test-unit</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">unit-test</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/test-all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">test</span></code> (long)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/format</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">format</span> <span class="pre">&amp;&amp;</span> <span class="pre">uv</span> <span class="pre">run</span> <span class="pre">mypy</span> <span class="pre">.</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/typecheck</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">mypy</span> <span class="pre">.</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/build-docs</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">-a;</span> <span class="pre">source</span> <span class="pre">.env;</span> <span class="pre">set</span> <span class="pre">+a</span> <span class="pre">&amp;&amp;</span> <span class="pre">uv</span> <span class="pre">run</span> <span class="pre">build-docs</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/verify-model</span> <span class="pre">&lt;repo&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">python</span> <span class="pre">-m</span> <span class="pre">transformer_lens.tools.model_registry.verify_models</span> <span class="pre">--model</span> <span class="pre">&lt;repo&gt;</span></code> (dry-run first)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/add-model-support</span> <span class="pre">&lt;hf_repo&gt;</span></code></p></td>
+<td><p>Follow the adapter-authoring workflow under <a class="reference internal" href="#creating-architecture-adapters"><span class="std std-ref">Creating Architecture Adapters</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/task-complete</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">format</span> <span class="pre">&amp;&amp;</span> <span class="pre">uv</span> <span class="pre">run</span> <span class="pre">mypy</span> <span class="pre">.</span> <span class="pre">&amp;&amp;</span> <span class="pre">make</span> <span class="pre">test-pr</span></code> (loop until clean)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="setup">
+<h2>Setup<a class="headerlink" href="#setup" title="Link to this heading">¶</a></h2>
+<section id="devcontainer">
+<h3>DevContainer<a class="headerlink" href="#devcontainer" title="Link to this heading">¶</a></h3>
+<p>For a one-click setup of your development environment, this project includes a
+<a class="reference external" href="https://containers.dev/">DevContainer</a>. It can be used locally with <a class="reference external" href="https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers">VS
+Code</a> or
+with <a class="reference external" href="https://github.com/features/codespaces">GitHub Codespaces</a>.</p>
+</section>
+<section id="manual-setup">
+<h3>Manual Setup<a class="headerlink" href="#manual-setup" title="Link to this heading">¶</a></h3>
+<p>As of TransformerLens 3.0, this project uses <a class="reference external" href="https://docs.astral.sh/uv/getting-started/installation/">UV</a> for package and environment management (it previously used Poetry). Install UV first, then run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># resolves and installs dependencies into .venv</span>
+uv<span class="w"> </span>sync
+<span class="c1"># activate the virtual environment</span>
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+<span class="c1"># first-time only: create .env from the template, then fill in HF_TOKEN for gated models</span>
+cp<span class="w"> </span>.env.example<span class="w"> </span>.env
+</pre></div>
+</div>
+<p>Dependency groups are defined in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> under <code class="docutils literal notranslate"><span class="pre">[dependency-groups]</span></code>. The project sets <code class="docutils literal notranslate"><span class="pre">default-groups</span> <span class="pre">=</span> <span class="pre">[&quot;dev&quot;,</span> <span class="pre">&quot;docs&quot;,</span> <span class="pre">&quot;jupyter&quot;,</span> <span class="pre">&quot;multimodal&quot;,</span> <span class="pre">&quot;tokenizers&quot;]</span></code>, so <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code> installs these groups out of the box — you do not need to pass <code class="docutils literal notranslate"><span class="pre">--group</span></code> flags for the standard contributor setup.</p>
+<ul class="simple">
+<li><p>Standard contributor setup (recommended default): <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code></p></li>
+<li><p>Include the optional <code class="docutils literal notranslate"><span class="pre">quantization</span></code> group (bitsandbytes, optimum-quanto): <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span> <span class="pre">--all-groups</span></code></p></li>
+</ul>
+<p>You can also add individual groups with <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span> <span class="pre">--group</span> <span class="pre">&lt;name&gt;</span></code>, or install without optional groups using <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span> <span class="pre">--no-default-groups</span></code>.</p>
+<p>Requires Python 3.10 or higher.</p>
+<p><strong>Windows users:</strong> the bash invocations above don’t translate to PowerShell. Use WSL2.</p>
+</section>
+<section id="environment-variables">
+<h3>Environment variables<a class="headerlink" href="#environment-variables" title="Link to this heading">¶</a></h3>
+<p>Source <code class="docutils literal notranslate"><span class="pre">.env</span></code> (<code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">-a;</span> <span class="pre">source</span> <span class="pre">.env;</span> <span class="pre">set</span> <span class="pre">+a</span></code>) before any HuggingFace-Hub-hitting command. <code class="docutils literal notranslate"><span class="pre">HF_TOKEN</span></code> is required for gated models (Llama, Mistral, Gemma, gated Qwen variants). See <code class="docutils literal notranslate"><span class="pre">.env.example</span></code> in the repo root for the full list.</p>
+</section>
+</section>
+<section id="testing">
+<h2>Testing<a class="headerlink" href="#testing" title="Link to this heading">¶</a></h2>
+<p>If adding a feature, please add unit tests for it. If you need a model, please use one of the ones
+that are cached by GitHub Actions (so that it runs quickly on the CD). These are <code class="docutils literal notranslate"><span class="pre">gpt2</span></code>,
+<code class="docutils literal notranslate"><span class="pre">attn-only-1l</span></code>, <code class="docutils literal notranslate"><span class="pre">attn-only-2l</span></code>, <code class="docutils literal notranslate"><span class="pre">attn-only-3l</span></code>, <code class="docutils literal notranslate"><span class="pre">attn-only-4l</span></code>, <code class="docutils literal notranslate"><span class="pre">tiny-stories-1M</span></code>. Note <code class="docutils literal notranslate"><span class="pre">gpt2</span></code> is
+quite slow (as we only have CPU actions) so the smaller models like <code class="docutils literal notranslate"><span class="pre">attn-only-1l</span></code> and
+<code class="docutils literal notranslate"><span class="pre">tiny-stories-1M</span></code> are preferred if possible.</p>
+<section id="running-the-tests">
+<h3>Running the tests<a class="headerlink" href="#running-the-tests" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Standard PR-review surface (unit + docstring + acceptance + integration): <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">test-pr</span></code></p></li>
+<li><p>Just unit tests (fast feedback): <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">unit-test</span></code></p></li>
+<li><p>Integration tests: <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">integration-test</span></code></p></li>
+<li><p>Acceptance tests: <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">acceptance-test</span></code></p></li>
+<li><p>Docstring tests: <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docstring-test</span></code></p></li>
+<li><p>Notebook tests: <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">notebook-test</span></code></p></li>
+<li><p>All test suites including benchmarks + notebooks (long): <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">test</span></code></p></li>
+</ul>
+</section>
+<section id="test-tiers">
+<h3>Test tiers<a class="headerlink" href="#test-tiers" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tier</p></th>
+<th class="head"><p>Path</p></th>
+<th class="head"><p>Loads models?</p></th>
+<th class="head"><p>Hits HF Hub?</p></th>
+<th class="head"><p>Scope</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">unit</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/</span></code></p></td>
+<td><p>None / synthetic (rare exceptions)</p></td>
+<td><p>No</p></td>
+<td><p>Function or single module</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">integration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/integration/</span></code></p></td>
+<td><p>1–2 cached models, module-scoped</p></td>
+<td><p>Yes</p></td>
+<td><p>Cross-component</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">acceptance</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/acceptance/</span></code></p></td>
+<td><p>Full models, session-scoped</p></td>
+<td><p>Yes</p></td>
+<td><p>End-to-end behaviour</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">benchmarks</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/benchmarks/</span></code></p></td>
+<td><p>Varies; performance focus</p></td>
+<td><p>Yes</p></td>
+<td><p>Throughput / memory</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mps</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/mps/</span></code></p></td>
+<td><p>TinyStories-1M, fp32 only</p></td>
+<td><p>Yes</p></td>
+<td><p>macOS-MPS smoke only</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Rule of thumb: new tests that load a model should land in <code class="docutils literal notranslate"><span class="pre">integration/</span></code> by default. Tests that need real (large) weights to verify go through the model registry’s <code class="docutils literal notranslate"><span class="pre">verify_models</span></code> workflow rather than running in pytest.</p>
+<p>The flaky-retry policy (<code class="docutils literal notranslate"><span class="pre">--reruns</span> <span class="pre">2</span> <span class="pre">--reruns-delay</span> <span class="pre">5</span></code>) wraps every <code class="docutils literal notranslate"><span class="pre">make</span></code> target and exists to absorb HF Hub 429s. The root <code class="docutils literal notranslate"><span class="pre">tests/conftest.py</span></code> also enables <code class="docutils literal notranslate"><span class="pre">enable_hf_retry()</span></code> session-wide.</p>
+</section>
+<section id="quarantined-tests">
+<h3>Quarantined tests<a class="headerlink" href="#quarantined-tests" title="Link to this heading">¶</a></h3>
+<p>Some tests carry persistent <code class="docutils literal notranslate"><span class="pre">skip</span></code> / <code class="docutils literal notranslate"><span class="pre">skipif</span></code> / <code class="docutils literal notranslate"><span class="pre">xfail</span></code> markers — for optional dependencies (LIT, bitsandbytes), hardware requirements (CUDA, MPS, multi-GPU), CI cost / network budget, or upstream platform bugs. The <code class="docutils literal notranslate"><span class="pre">tests/QUARANTINES.md</span></code> file in the repo inventories every one with an “un-skip when…” line. <strong>Before debugging a failing test, check whether it’s a known quarantine.</strong></p>
+<p>There are currently no whole-file quarantines; every remaining marker is per-test and inventoried in <code class="docutils literal notranslate"><span class="pre">tests/QUARANTINES.md</span></code>.</p>
+</section>
+</section>
+<section id="formatting">
+<h2>Formatting<a class="headerlink" href="#formatting" title="Link to this heading">¶</a></h2>
+<p>This project uses <code class="docutils literal notranslate"><span class="pre">pycln</span></code>, <code class="docutils literal notranslate"><span class="pre">isort</span></code> and <code class="docutils literal notranslate"><span class="pre">black</span></code> for formatting, pull requests are checked in github
+actions.</p>
+<ul class="simple">
+<li><p>Format all files via <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">format</span></code></p></li>
+<li><p>Only check the formatting via <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">check-format</span></code></p></li>
+<li><p>Type-check via <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">mypy</span> <span class="pre">.</span></code></p></li>
+</ul>
+<p>Note that <code class="docutils literal notranslate"><span class="pre">black</span></code> line length is set to 100 in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> (instead of the default 88).</p>
+<p><strong>No pre-commit hook is installed.</strong> Run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">format</span></code> and <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">mypy</span> <span class="pre">.</span></code> manually before pushing — CI will fail otherwise.</p>
+</section>
+<section id="project-conventions">
+<h2>Project conventions<a class="headerlink" href="#project-conventions" title="Link to this heading">¶</a></h2>
+<p>A few conventions have grown out of recurring failure modes. Following them tends to make reviews go faster.</p>
+<section id="test-failures">
+<h3>Test failures<a class="headerlink" href="#test-failures" title="Link to this heading">¶</a></h3>
+<p>Treat every failing test as a signal worth investigating, even if the failure looks unrelated to your change. “Pre-existing failure” is rarely true once you dig in, and the cost of finding out is small compared to shipping a regression. If a new test surfaces a pre-existing bug, it’s worth fixing in the same PR rather than deferring.</p>
+<p>Avoid reaching for <code class="docutils literal notranslate"><span class="pre">&#64;pytest.mark.skip</span></code>, <code class="docutils literal notranslate"><span class="pre">xfail</span></code>, or platform-gated <code class="docutils literal notranslate"><span class="pre">skipif</span></code> to make a red CI go green. If a skip is genuinely required — an optional dependency, a hardware requirement, an upstream platform bug — document it in <code class="docutils literal notranslate"><span class="pre">tests/QUARANTINES.md</span></code> so the next person debugging knows why it’s quarantined.</p>
+</section>
+<section id="code-quality">
+<h3>Code quality<a class="headerlink" href="#code-quality" title="Link to this heading">¶</a></h3>
+<p>We avoid <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">type:</span> <span class="pre">ignore</span></code> comments throughout the codebase; if the type system disagrees with you, the usual escape hatches are <code class="docutils literal notranslate"><span class="pre">isinstance</span></code> narrowing or <code class="docutils literal notranslate"><span class="pre">typing.cast</span></code>. Keep comments terse — one-line docstrings, and inline comments that explain <em>why</em> code does what it does rather than restating <em>what</em> it does.</p>
+</section>
+<section id="numerical-work">
+<h3>Numerical work<a class="headerlink" href="#numerical-work" title="Link to this heading">¶</a></h3>
+<p>When a forward pass disagrees with HuggingFace, it’s tempting to call the difference “floating-point noise” and move on. The trouble is that genuine bugs and accumulated rounding error are indistinguishable at small magnitudes until you measure. A cheap check: rerun the comparison in <code class="docutils literal notranslate"><span class="pre">dtype=torch.float64</span></code> on both sides. If the diff stays the same magnitude, it’s a bug; if it drops by roughly eight orders of magnitude, it was noise. The <a class="reference internal" href="debugging_numerical_divergence.html"><span class="std std-doc">Debugging Numerical Divergence</span></a> guide walks the rest of the bisection.</p>
+<p>Model verification and benchmark runs each load a full model; a single CUDA or MPS device generally lacks the memory to host two at once. Run them serially.</p>
+</section>
+<section id="environment-and-tooling">
+<h3>Environment and tooling<a class="headerlink" href="#environment-and-tooling" title="Link to this heading">¶</a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">uv</span></code> rather than <code class="docutils literal notranslate"><span class="pre">pip</span></code> or <code class="docutils literal notranslate"><span class="pre">poetry</span></code> — commands run via <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">&lt;cmd&gt;</span></code> or the appropriate <code class="docutils literal notranslate"><span class="pre">make</span></code> target. Source <code class="docutils literal notranslate"><span class="pre">.env</span></code> (<code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">-a;</span> <span class="pre">source</span> <span class="pre">.env;</span> <span class="pre">set</span> <span class="pre">+a</span></code>) before any command that hits the HuggingFace Hub.</p>
+</section>
+</section>
+<section id="two-systems-live-in-this-repo">
+<h2>Two systems live in this repo<a class="headerlink" href="#two-systems-live-in-this-repo" title="Link to this heading">¶</a></h2>
+<p>TransformerLens 4.0 has a single model system:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>System</p></th>
+<th class="head"><p>Status</p></th>
+<th class="head"><p>Lives in</p></th>
+<th class="head"><p>Numerics</p></th>
+<th class="head"><p>Registry</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TransformerBridge</span></code></p></td>
+<td><p>The only model system in 4.0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transformer_lens/model_bridge/</span></code></p></td>
+<td><p>Raw HF weights by default; <code class="docutils literal notranslate"><span class="pre">bridge.enable_compatibility_mode()</span></code> for HookedTransformer-equivalent numerics — see <a class="reference internal" href="compatibility_mode.html"><span class="std std-doc">Compatibility Mode</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transformer_lens/tools/model_registry/data/supported_models.json</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">HookedTransformer</span></code></p></td>
+<td><p>Removed in 4.0 — see the <a class="reference internal" href="migrating_to_v4.html"><span class="std std-doc">4.0 migration guide</span></a></p></td>
+<td><p><em>(deleted)</em></p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">HookedRootModule</span></code> and <code class="docutils literal notranslate"><span class="pre">HookPoint</span></code> remain the supported way to hook an arbitrary <code class="docutils literal notranslate"><span class="pre">nn.Module</span></code>. <code class="docutils literal notranslate"><span class="pre">transformer_lens/supported_models.py</span></code> is kept as the frozen legacy name/alias ledger; new models go in the Bridge registry data file under <code class="docutils literal notranslate"><span class="pre">transformer_lens/tools/model_registry/</span></code>.</p>
+</section>
+<section id="pr-conventions">
+<h2>PR conventions<a class="headerlink" href="#pr-conventions" title="Link to this heading">¶</a></h2>
+<section id="base-branch">
+<h3>Base branch<a class="headerlink" href="#base-branch" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dev</span></code> — default for all PRs (new features, refactors, docs, most bug fixes).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">main</span></code> — <strong>only</strong> for bug fixes against the currently-released version. PRs to <code class="docutils literal notranslate"><span class="pre">main</span></code> are made by maintainers; request permission before basing off <code class="docutils literal notranslate"><span class="pre">main</span></code>.</p></li>
+</ul>
+</section>
+<section id="branch-naming">
+<h3>Branch naming<a class="headerlink" href="#branch-naming" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Do NOT name your branch <code class="docutils literal notranslate"><span class="pre">main</span></code> or <code class="docutils literal notranslate"><span class="pre">dev</span></code> — these conflict with the canonical branches when maintainers periodically refresh PRs against upstream.</p></li>
+<li><p>Include the word <code class="docutils literal notranslate"><span class="pre">docs</span></code> in the branch name if your PR is primarily a docs change (this triggers the docs build job).</p></li>
+<li><p>New branches must track their own remote (<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span> <span class="pre">-u</span> <span class="pre">origin</span> <span class="pre">&lt;branch&gt;</span></code> from your branch, not from <code class="docutils literal notranslate"><span class="pre">main</span></code>/<code class="docutils literal notranslate"><span class="pre">dev</span></code>).</p></li>
+</ul>
+</section>
+<section id="changelog">
+<h3>Changelog<a class="headerlink" href="#changelog" title="Link to this heading">¶</a></h3>
+<p>There is no per-PR changelog file. <strong>Note user-facing changes in your PR description and commit messages</strong> — release essays in <code class="docutils literal notranslate"><span class="pre">docs/source/content/news/</span></code> and GitHub Releases are drafted by a maintainer by reviewing those at release time. Breaking changes and notable user-facing features should be called out explicitly so the rollup picks them up.</p>
+</section>
+</section>
+<section id="documentation">
+<h2>Documentation<a class="headerlink" href="#documentation" title="Link to this heading">¶</a></h2>
+<p>Please make sure to add thorough documentation for any features you add. You should do this directly
+in the docstring, and this will then automatically generate the API docs when merged into <code class="docutils literal notranslate"><span class="pre">main</span></code>.
+They will also be automatically checked with <a class="reference external" href="https://docs.pytest.org/">pytest</a> (via
+<a class="reference external" href="https://docs.python.org/3/library/doctest.html">doctest</a>).</p>
+<p>If you want to view your documentation changes, run <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">docs-hot-reload</span></code>. This will give you
+hot-reloading docs (they change in real time as you edit docstrings).</p>
+<p>The standard <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code> includes documentation generation. For a docs-focused environment without other default groups, use <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span> <span class="pre">--no-default-groups</span> <span class="pre">--group</span> <span class="pre">docs</span></code>.</p>
+<section id="docstring-style-guide">
+<h3>Docstring Style Guide<a class="headerlink" href="#docstring-style-guide" title="Link to this heading">¶</a></h3>
+<p>We follow the Google Python Docstring Style for writing docstrings, with some added features from
+reStructuredText (reST).</p>
+<section id="sections-and-order">
+<h4>Sections and Order<a class="headerlink" href="#sections-and-order" title="Link to this heading">¶</a></h4>
+<p>You should follow this order:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">&quot;&quot;&quot;Title In Title Case.</span>
+
+<span class="sd">A description of what the function/class does, including as much detail as is necessary to fully understand it.</span>
+
+<span class="sd">Warning:</span>
+
+<span class="sd">Any warnings to the user (e.g. common pitfalls).</span>
+
+<span class="sd">Examples:</span>
+
+<span class="sd">Include any examples here. They will be checked with doctest.</span>
+
+<span class="sd">  &gt;&gt;&gt; print(1 + 2)</span>
+<span class="sd">  3</span>
+
+<span class="sd">Args:</span>
+<span class="sd">    param_without_type_signature:</span>
+<span class="sd">        Each description should be indented once more.</span>
+<span class="sd">    param_2:</span>
+<span class="sd">        Another example parameter.</span>
+
+<span class="sd">Returns:</span>
+<span class="sd">    Returns description without type signature.</span>
+
+<span class="sd">Raises:</span>
+<span class="sd">    Information about the error it may raise (if any).</span>
+<span class="sd">&quot;&quot;&quot;</span>
+</pre></div>
+</div>
+</section>
+<section id="supported-sphinx-properties">
+<h4>Supported Sphinx Properties<a class="headerlink" href="#supported-sphinx-properties" title="Link to this heading">¶</a></h4>
+<section id="references-to-other-functions-classes">
+<h5>References to Other Functions/Classes<a class="headerlink" href="#references-to-other-functions-classes" title="Link to this heading">¶</a></h5>
+<p>You can reference other parts of the codebase using
+<a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/domains/python.html#cross-referencing-python-objects">cross-referencing</a>
+(noting that you can omit the full path if it is in the same file).</p>
+<div class="highlight-reStructuredText notranslate"><div class="highlight"><pre><span></span>:mod:transformer_lens # Function or module
+
+<span class="na">:const:</span><span class="nv">`transformer_lens.supported_models.OFFICIAL_MODEL_NAMES`</span>
+
+<span class="na">:class:</span><span class="nv">`transformer_lens.model_bridge.TransformerBridge`</span>
+
+<span class="na">:meth:</span><span class="nv">`transformer_lens.model_bridge.TransformerBridge.boot_transformers`</span>
+
+<span class="na">:attr:</span><span class="nv">`transformer_lens.model_bridge.TransformerBridge.cfg`</span>
+</pre></div>
+</div>
+</section>
+<section id="maths">
+<h5>Maths<a class="headerlink" href="#maths" title="Link to this heading">¶</a></h5>
+<p>You can use LaTeX, but note that as you’re placing this in python strings the backwards slash (<code class="docutils literal notranslate"><span class="pre">\</span></code>)
+must be repeated (i.e. <code class="docutils literal notranslate"><span class="pre">\\</span></code>). You can write LaTeX inline, or in “display mode”.</p>
+<div class="highlight-reStructuredText notranslate"><div class="highlight"><pre><span></span><span class="na">:math:</span><span class="nv">`(a + b)^2 = a^2 + 2ab + b^2`</span>
+</pre></div>
+</div>
+<div class="highlight-reStructuredText notranslate"><div class="highlight"><pre><span></span><span class="p">..</span> <span class="ow">math</span><span class="p">::</span>
+   <span class="nc">:nowrap:</span>
+
+   \\begin{eqnarray}
+      y    &amp; = &amp; ax^2 + bx + c \\
+      f(x) &amp; = &amp; x^2 + 2xy + y^2
+   \\end{eqnarray}
+</pre></div>
+</div>
+</section>
+</section>
+<section id="markup">
+<h4>Markup<a class="headerlink" href="#markup" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>Italics - <code class="docutils literal notranslate"><span class="pre">*text*</span></code></p></li>
+<li><p>Bold - <code class="docutils literal notranslate"><span class="pre">**text**</span></code></p></li>
+<li><p>Code - <code class="docutils literal notranslate"><span class="pre">``code``</span></code></p></li>
+<li><p>List items - <code class="docutils literal notranslate"><span class="pre">*item</span></code></p></li>
+<li><p>Numbered items - <code class="docutils literal notranslate"><span class="pre">1.</span> <span class="pre">Item</span></code></p></li>
+<li><p>Quotes - indent one level</p></li>
+<li><p>External links = <code class="docutils literal notranslate"><span class="pre">`Link</span> <span class="pre">text</span> <span class="pre">&lt;https://domain.invalid/&gt;`</span></code></p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="creating-architecture-adapters">
+<h2>Creating Architecture Adapters<a class="headerlink" href="#creating-architecture-adapters" title="Link to this heading">¶</a></h2>
+<p>If a HuggingFace model is not yet supported by <code class="docutils literal notranslate"><span class="pre">TransformerBridge</span></code>, you can add support by writing an Architecture Adapter. An adapter is a Python class that tells the bridge how a particular HF model maps to TransformerLens’s canonical component names (<code class="docutils literal notranslate"><span class="pre">embed</span></code>, <code class="docutils literal notranslate"><span class="pre">blocks</span></code>, <code class="docutils literal notranslate"><span class="pre">attn.q</span></code>, etc.). Once registered, <code class="docutils literal notranslate"><span class="pre">TransformerBridge.boot_transformers(&quot;&lt;your-model&gt;&quot;)</span></code> will load the model end-to-end with full hook support.</p>
+<p>The work is mostly bookkeeping: identify each component on the HF side (embeddings, attention, MLP, normalization), point a Bridge instance at the corresponding HF module path, and supply tensor-reshape rules where the weight layout differs from TransformerLens conventions. Most of the per-architecture decisions are already encoded in the existing adapters under <code class="docutils literal notranslate"><span class="pre">transformer_lens/model_bridge/supported_architectures/</span></code>, which are good starting points to copy from.</p>
+<p>Two guides walk through the process:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="adapter_development/adapter-creation-guide.html"><span class="std std-doc">Architecture Adapter Creation Guide</span></a> — start here. A step-by-step workflow for taking an HF model from unsupported to tested, registered adapter.</p></li>
+<li><p><a class="reference internal" href="adapter_development/adapter-unit-test-guide.html"><span class="std std-doc">Architecture Unit Test Suite Guide</span></a> — what to test (and what not to) in the per-adapter unit suite, so every test guards a real, adapter-specific regression.</p></li>
+<li><p><a class="reference internal" href="adapter_development/hf-model-analysis-guide.html"><span class="std std-doc">HuggingFace Model Analysis Guide</span></a> — a reference for reading an HF model’s <code class="docutils literal notranslate"><span class="pre">config.json</span></code> and source files to extract the attributes you’ll set on <code class="docutils literal notranslate"><span class="pre">self.cfg</span></code>.</p></li>
+<li><p><a class="reference internal" href="adapter_development/hf-scraper.html"><span class="std std-doc">HuggingFace Model Scraper</span></a> — how to run the scraper that discovers HF models for the registry, including the per-architecture targeted-scrape mode used after merging a new adapter.</p></li>
+<li><p><a class="reference internal" href="adapter_development/adapter-builder-tool.html"><span class="std std-doc">Automated Adapter Builder</span></a> — the <code class="docutils literal notranslate"><span class="pre">devtools/adapter_builder/</span></code> agent tool that runs this whole workflow autonomously (analysis, phased implementation, review at every checkpoint, parity verification), leaving the result uncommitted in a worktree for human review.</p></li>
+</ul>
+<p>Adapters live in <code class="docutils literal notranslate"><span class="pre">transformer_lens/model_bridge/supported_architectures/&lt;model_name&gt;.py</span></code> and need to be registered in <strong>four</strong> places. Each registration site has a different consequence if you skip it, which is why the next section’s invariant test is worth running before you open the PR.</p>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">transformer_lens/model_bridge/supported_architectures/__init__.py</span></code></strong> — import the adapter class and add it to <code class="docutils literal notranslate"><span class="pre">__all__</span></code>. The package fails to import at boot if this is missed.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">transformer_lens/factories/architecture_adapter_factory.py</span></code></strong> — import the class and add it to the <code class="docutils literal notranslate"><span class="pre">SUPPORTED_ARCHITECTURES</span></code> dict. The dict key must match <code class="docutils literal notranslate"><span class="pre">config.architectures[0]</span></code> exactly; otherwise <code class="docutils literal notranslate"><span class="pre">boot_transformers</span></code> raises “unsupported architecture.”</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">transformer_lens/tools/model_registry/__init__.py</span></code></strong> — add the architecture name to <code class="docutils literal notranslate"><span class="pre">HF_SUPPORTED_ARCHITECTURES</span></code> (the set) and <code class="docutils literal notranslate"><span class="pre">CANONICAL_AUTHORS_BY_ARCH</span></code> (the foundation-orgs map). Without this, the HF scraper won’t discover canonical models for the new architecture.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">transformer_lens/tools/model_registry/generate_report.py</span></code></strong> — add a one-line entry to <code class="docutils literal notranslate"><span class="pre">ARCHITECTURE_DESCRIPTIONS</span></code> so the generated coverage table covers the new architecture.</p></li>
+</ol>
+<p>If you want a starter file, copy <a class="reference download internal" download="" href="../_downloads/49008bbb0abc6db799081051d0a3b825/adapter-template.py"><span class="xref download myst">adapter-template.py</span></a> into <code class="docutils literal notranslate"><span class="pre">supported_architectures/</span></code> and rename it.</p>
+<p>After registering, verify the four-place wiring by running:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/unit/tools/test_model_registry.py<span class="w"> </span>-k<span class="w"> </span>TestRegistrySyncedWithFactory
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">TestRegistrySyncedWithFactory</span></code> class bidirectionally asserts that <code class="docutils literal notranslate"><span class="pre">SUPPORTED_ARCHITECTURES</span></code>, <code class="docutils literal notranslate"><span class="pre">HF_SUPPORTED_ARCHITECTURES</span></code>, and <code class="docutils literal notranslate"><span class="pre">CANONICAL_AUTHORS_BY_ARCH</span></code> stay in sync — the failure message names exactly which set is missing your new key.</p>
+<section id="required-tests-for-a-new-adapter">
+<h3>Required tests for a new adapter<a class="headerlink" href="#required-tests-for-a-new-adapter" title="Link to this heading">¶</a></h3>
+<p>Two test layers:</p>
+<ol class="arabic simple">
+<li><p><strong>Unit adapter test</strong> at <code class="docutils literal notranslate"><span class="pre">tests/unit/model_bridge/supported_architectures/test_&lt;arch&gt;_adapter.py</span></code>. One exists per supported architecture; copy the closest sibling. The pattern: a <code class="docutils literal notranslate"><span class="pre">_make_cfg()</span></code> factory, an <code class="docutils literal notranslate"><span class="pre">adapter</span></code> fixture, and one test per architecture-specific quirk. Unit adapter tests instantiate the adapter from a synthetic config and assert structural properties — they don’t load weights and don’t hit HF Hub.</p></li>
+<li><p><strong>Integration parity test</strong> at <code class="docutils literal notranslate"><span class="pre">tests/integration/model_bridge/test_&lt;arch&gt;_adapter.py</span></code>. Loads a real cached HF model and asserts logit parity vs HuggingFace at fp32 + eager attention. The CI integration job runs <code class="docutils literal notranslate"><span class="pre">-m</span> <span class="pre">&quot;not</span> <span class="pre">slow&quot;</span></code>, so if the model isn’t small and cached, mark the real-weights test <code class="docutils literal notranslate"><span class="pre">&#64;pytest.mark.slow</span></code> and add a tiny <code class="docutils literal notranslate"><span class="pre">from_config</span></code> companion at <code class="docutils literal notranslate"><span class="pre">test_&lt;arch&gt;_tiny.py</span></code> (random CPU weights, no Hub download) to keep CI regression coverage — see <span class="xref myst">supported_architectures/AGENTS.md §Integration parity test</span>.</p></li>
+</ol>
+</section>
+<section id="common-adapter-gotchas">
+<h3>Common adapter gotchas<a class="headerlink" href="#common-adapter-gotchas" title="Link to this heading">¶</a></h3>
+<ul>
+<li><p><strong>HF raw config attributes are invisible to TL-side consumers unless explicitly propagated to <code class="docutils literal notranslate"><span class="pre">self.cfg</span></code>.</strong> Walk the HF <code class="docutils literal notranslate"><span class="pre">config.json</span></code> and mirror any non-standard knobs (<code class="docutils literal notranslate"><span class="pre">sliding_window</span></code>, <code class="docutils literal notranslate"><span class="pre">layer_types</span></code>, …) onto <code class="docutils literal notranslate"><span class="pre">self.cfg</span></code> so weight processing and forward passes can see them. Gemma’s softcaps are already renamed by the bridge builder (<code class="docutils literal notranslate"><span class="pre">cfg.output_logits_soft_cap</span></code>, <code class="docutils literal notranslate"><span class="pre">cfg.attn_scores_soft_cap</span></code>), and <code class="docutils literal notranslate"><span class="pre">query_pre_attn_scalar</span></code> needs nothing — the wrapped HF attention applies it.</p></li>
+<li><p><strong>Some config attrs need both surface-on-cfg AND fold-into-weight</strong> via a <code class="docutils literal notranslate"><span class="pre">preprocess_weights()</span></code> override. The trigger: a numerical operation HF’s forward applies natively must also be baked into the raw weights, or <code class="docutils literal notranslate"><span class="pre">bridge.enable_compatibility_mode()</span></code> (which calls <code class="docutils literal notranslate"><span class="pre">process_weights</span></code> on raw weights) produces wrong results. Concrete examples in-tree: Cohere <code class="docutils literal notranslate"><span class="pre">logit_scale</span></code> → <code class="docutils literal notranslate"><span class="pre">unembed.weight</span></code>; Gemma embedding scale (<code class="docutils literal notranslate"><span class="pre">√d_model</span></code>) → <code class="docutils literal notranslate"><span class="pre">embed.weight</span></code>. Skip the fold and Phase 3 / Phase 4 of <code class="docutils literal notranslate"><span class="pre">verify_models</span></code> will silently degrade.</p></li>
+<li><p><strong>Tokenizer policy is per-model, not per-architecture.</strong> Sibling models in the same family routinely differ — the chat-instruct variant may prepend BOS where the base does not, padding side can flip, EOS handling can differ. It’s worth re-checking <code class="docutils literal notranslate"><span class="pre">default_prepend_bos</span></code>, padding side, and EOS handling against the specific target rather than copying them from a starter adapter. <code class="docutils literal notranslate"><span class="pre">tokenizer_config.json</span></code> is not always reliable on its own — some architectures (Cohere is a notable example) declare <code class="docutils literal notranslate"><span class="pre">add_bos_token=False</span></code> but HF’s <code class="docutils literal notranslate"><span class="pre">__call__</span></code> prepends BOS anyway. The most reliable check is to invoke the tokenizer directly:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoTokenizer</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">AutoTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;&lt;hf_repo&gt;&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="p">(</span><span class="s2">&quot;hello&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">input_ids</span><span class="p">)</span>        <span class="c1"># what generation actually uses</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">bos_token_id</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>If <code class="docutils literal notranslate"><span class="pre">t(&quot;hello&quot;).input_ids[0]</span> <span class="pre">==</span> <span class="pre">t.bos_token_id</span></code>, set <code class="docutils literal notranslate"><span class="pre">cfg.default_prepend_bos</span> <span class="pre">=</span> <span class="pre">True</span></code>; otherwise leave the flag unset.</p>
+</li>
+<li><p><strong>Hook names inside adapters are Bridge-native</strong> (e.g., <code class="docutils literal notranslate"><span class="pre">blocks.{i}.hook_out</span></code>). HookedTransformer-style aliases (e.g., <code class="docutils literal notranslate"><span class="pre">blocks.{i}.hook_resid_post</span></code>) come from the <code class="docutils literal notranslate"><span class="pre">hook_aliases</span></code> dicts on the generalized components (<code class="docutils literal notranslate"><span class="pre">BlockBridge</span></code>, <code class="docutils literal notranslate"><span class="pre">AttentionBridge</span></code>, <code class="docutils literal notranslate"><span class="pre">MLPBridge</span></code>) and on <code class="docutils literal notranslate"><span class="pre">BridgeCore</span></code> for top-level names, applied at boot by <code class="docutils literal notranslate"><span class="pre">_register_aliases()</span></code>; <code class="docutils literal notranslate"><span class="pre">build_alias_to_canonical_map()</span></code> in <code class="docutils literal notranslate"><span class="pre">bridge_core.py</span></code> only reads the result. Adapters declare canonical names only.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">ComponentMapping</span></code> types do not need <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">type:</span> <span class="pre">ignore</span></code>.</strong> If the type system disagrees, prefer <code class="docutils literal notranslate"><span class="pre">isinstance</span></code> narrowing or <code class="docutils literal notranslate"><span class="pre">typing.cast</span></code>; the project as a whole avoids <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">type:</span> <span class="pre">ignore</span></code>.</p></li>
+</ul>
+</section>
+<section id="verifying-a-new-model">
+<h3>Verifying a new model<a class="headerlink" href="#verifying-a-new-model" title="Link to this heading">¶</a></h3>
+<p>After your adapter is registered, the model registry’s <code class="docutils literal notranslate"><span class="pre">verify_models</span></code> runner exercises it end-to-end:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">set</span><span class="w"> </span>-a<span class="p">;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>.env<span class="p">;</span><span class="w"> </span><span class="nb">set</span><span class="w"> </span>+a
+uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>transformer_lens.tools.model_registry.verify_models<span class="w"> </span>--model<span class="w"> </span>&lt;hf_repo&gt;
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">verify_models</span></code> runs phases 1–4 (forward correctness vs HF, hook firing + gradients, weight processing, text-generation quality) and updates <code class="docutils literal notranslate"><span class="pre">data/supported_models.json</span></code> with the resulting status and per-phase scores. We recommend running <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> first to project memory and parameter count without loading the model, and verifying one model at a time — concurrent loads tend to OOM a single device.</p>
+<p>Running with <code class="docutils literal notranslate"><span class="pre">--no-hf-reference</span></code> skips the HuggingFace numerical comparison (Phase 1 becomes structural-only). A passing run is then recorded as <strong>provisional</strong> (status 4), which does <em>not</em> count as verified — re-run without the flag for a real HF-compared verification.</p>
+<p>A note on entry points: <code class="docutils literal notranslate"><span class="pre">verify_models</span></code> is the script that writes the registry. <code class="docutils literal notranslate"><span class="pre">main_benchmark</span></code> runs the same underlying benchmarks but defaults to <em>not</em> writing the registry (it requires <code class="docutils literal notranslate"><span class="pre">--update-registry</span></code>, and even then it doesn’t record Phase 7 / 8 scores or the resume checkpoint). If you want the registry updated after your run, use <code class="docutils literal notranslate"><span class="pre">verify_models</span></code>.</p>
+<p>It’s worth reading the per-phase scores in addition to the final status — the verifier enforces hard pass/fail thresholds, and a model that just clears the bar tells you something different than one that breezes through. The current thresholds:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Phase</p></th>
+<th class="head"><p>Min score</p></th>
+<th class="head"><p>Required tests</p></th>
+<th class="head"><p>Effect when below threshold</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>100%</p></td>
+<td><p>—</p></td>
+<td><p>Verification fails</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>75%</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logits_equivalence</span></code>, <code class="docutils literal notranslate"><span class="pre">loss_equivalence</span></code></p></td>
+<td><p>Verification fails</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>75%</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logits_equivalence</span></code>, <code class="docutils literal notranslate"><span class="pre">loss_equivalence</span></code></p></td>
+<td><p>Verification fails</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>54.5% (measured pass line, <code class="docutils literal notranslate"><span class="pre">p4_pass_threshold()</span></code>)</p></td>
+<td><p>—</p></td>
+<td><p><strong>Non-gating</strong> — below the line adds a <code class="docutils literal notranslate"><span class="pre">&quot;text</span> <span class="pre">quality</span> <span class="pre">poor</span> <span class="pre">(P4=…)&quot;</span></code> note; never fails verification.</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>75%</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">multimodal_forward</span></code></p></td>
+<td><p>Verification fails. A NULL score also fails.</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>75%</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">audio_forward</span></code>, <code class="docutils literal notranslate"><span class="pre">audio_text_forward</span></code></p></td>
+<td><p>Verification fails. A NULL score also fails.</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>75%</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vision_forward</span></code>, <code class="docutils literal notranslate"><span class="pre">vision_cache</span></code></p></td>
+<td><p>Verification fails. A NULL score also fails.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Phase 4 prompts each model with its resolved prompt profile (chat template, translation, code, own-language continuation, …) and scores the generation against a known-good reference with one pinned multilingual judge, via the perplexity ratio <code class="docutils literal notranslate"><span class="pre">PPL(generated)/PPL(reference)</span></code>. It’s intentionally lenient — a coherence metric, not a correctness check. A sub-100% Phase-4 score on a small parity-test model can still indicate a real adapter bug that the gates don’t catch (missing <code class="docutils literal notranslate"><span class="pre">preprocess_weights</span></code> fold, wrong <code class="docutils literal notranslate"><span class="pre">default_prepend_bos</span></code>, and so on); the model can pass verification overall and still be worth a manual look.</p>
+<p>If verification fails by <code class="docutils literal notranslate"><span class="pre">~1e-3</span></code> or more against the HF reference, the bisection workflow lives at <a class="reference internal" href="debugging_numerical_divergence.html"><span class="std std-doc">Debugging Numerical Divergence</span></a>.</p>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="adapter_development/adapter-creation-guide.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Architecture Adapter Creation Guide</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="citation.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Citation</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2023, Neel Nanda
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Contributing</a><ul>
+<li><a class="reference internal" href="#contributing-with-ai-coding-agents">Contributing with AI coding agents</a></li>
+<li><a class="reference internal" href="#setup">Setup</a><ul>
+<li><a class="reference internal" href="#devcontainer">DevContainer</a></li>
+<li><a class="reference internal" href="#manual-setup">Manual Setup</a></li>
+<li><a class="reference internal" href="#environment-variables">Environment variables</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#testing">Testing</a><ul>
+<li><a class="reference internal" href="#running-the-tests">Running the tests</a></li>
+<li><a class="reference internal" href="#test-tiers">Test tiers</a></li>
+<li><a class="reference internal" href="#quarantined-tests">Quarantined tests</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#formatting">Formatting</a></li>
+<li><a class="reference internal" href="#project-conventions">Project conventions</a><ul>
+<li><a class="reference internal" href="#test-failures">Test failures</a></li>
+<li><a class="reference internal" href="#code-quality">Code quality</a></li>
+<li><a class="reference internal" href="#numerical-work">Numerical work</a></li>
+<li><a class="reference internal" href="#environment-and-tooling">Environment and tooling</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#two-systems-live-in-this-repo">Two systems live in this repo</a></li>
+<li><a class="reference internal" href="#pr-conventions">PR conventions</a><ul>
+<li><a class="reference internal" href="#base-branch">Base branch</a></li>
+<li><a class="reference internal" href="#branch-naming">Branch naming</a></li>
+<li><a class="reference internal" href="#changelog">Changelog</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#documentation">Documentation</a><ul>
+<li><a class="reference internal" href="#docstring-style-guide">Docstring Style Guide</a><ul>
+<li><a class="reference internal" href="#sections-and-order">Sections and Order</a></li>
+<li><a class="reference internal" href="#supported-sphinx-properties">Supported Sphinx Properties</a><ul>
+<li><a class="reference internal" href="#references-to-other-functions-classes">References to Other Functions/Classes</a></li>
+<li><a class="reference internal" href="#maths">Maths</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#markup">Markup</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#creating-architecture-adapters">Creating Architecture Adapters</a><ul>
+<li><a class="reference internal" href="#required-tests-for-a-new-adapter">Required tests for a new adapter</a></li>
+<li><a class="reference internal" href="#common-adapter-gotchas">Common adapter gotchas</a></li>
+<li><a class="reference internal" href="#verifying-a-new-model">Verifying a new model</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=7026087e"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/furo.js?v=32e29ea5"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    </body>
+</html>

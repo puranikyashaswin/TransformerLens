@@ -1,0 +1,27 @@
+transformer\_lens.tools.analysis package
+========================================
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 4
+
+   transformer_lens.tools.analysis.attribution_patching
+   transformer_lens.tools.analysis.direct_logit_attribution
+   transformer_lens.tools.analysis.direct_path_patching
+   transformer_lens.tools.analysis.interchange
+   transformer_lens.tools.analysis.jacobian_lens
+   transformer_lens.tools.analysis.jacobian_lens_coordinate_patch
+   transformer_lens.tools.analysis.jacobian_lens_decomposition
+   transformer_lens.tools.analysis.logit_lens
+   transformer_lens.tools.analysis.projection_kernel
+   transformer_lens.tools.analysis.sparse_probing
+
+Module contents
+---------------
+
+.. automodule:: transformer_lens.tools.analysis
+   :members:
+   :undoc-members:
+   :show-inheritance:
